@@ -53,10 +53,6 @@ Full function documentation is available at:
 help(package = "enrichmeta")
 ```
 
-## Citation
-
-To cite `enrichmeta` in publications, please use:
-> Zhang, B. (2025). enrichmeta: Metabolite Enrichment Analysis Using KEGG Pathways. R package version 1.1.1.
 
 ## Issues and Contributions
 
