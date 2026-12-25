@@ -8,8 +8,8 @@ plotenrichdot(
   results,
   top = 25,
   title = "Enriched Metabolic Pathways",
-  low_color = "#FF0000",
-  high_color = "#FFFF00",
+  low_color = "#f1aea7",
+  high_color = "#9d9ecd",
   point_size_range = c(3, 8),
   point_alpha = 0.8,
   base_size = 12,
@@ -22,52 +22,64 @@ plotenrichdot(
 )
 }
 \arguments{
-\item{results}{A data frame containing KEGG enrichment results as returned by `enrichkegg()`}
+\item{results}{A data frame of KEGG enrichment results as returned by
+\code{enrichkegg()}. Must contain columns: \code{Description}, \code{Count},
+\code{p.adjust}. A column named \code{GeneNumber} is accepted as a fallback
+for \code{Count}.}
 
-\item{top}{Number of top pathways to display (default = 25)}
+\item{top}{Number of top pathways to display (default = 25).}
 
-\item{title}{Plot title (default = "Enriched Metabolic Pathways")}
+\item{title}{Plot title (default = "Enriched Metabolic Pathways").}
 
-\item{low_color}{Color for significant p-values (default = "#FF0000" - red)}
+\item{low_color}{Color for the least significant p.adjust values
+(default = "#f1aea7").}
 
-\item{high_color}{Color for non-significant p-values (default = "#FFFF00" - yellow)}
+\item{high_color}{Color for the most significant p.adjust values
+(default = "#9d9ecd").}
 
-\item{point_size_range}{Range of point sizes (default = c(3, 8))}
+\item{point_size_range}{Range of point sizes mapped to \code{Count}
+(default = \code{c(3, 8)}).}
 
-\item{point_alpha}{Point transparency (default = 0.8)}
+\item{point_alpha}{Point transparency (default = 0.8).}
 
-\item{base_size}{Base font size (default = 12)}
+\item{base_size}{Base font size (default = 12).}
 
-\item{wrap_width}{Number of characters per line for wrapping descriptions (default = 40)}
+\item{wrap_width}{Characters per line for wrapping descriptions
+(default = 40; set to \code{NULL} or \code{0} to disable wrapping).}
 
-\item{color_limits}{Color scale limits (default = c(0, 0.15))}
+\item{color_limits}{Range of p.adjust values for the color scale
+(default = \code{c(0, 0.15)}). Values outside this range are squished to the
+boundary colors rather than turned to \code{NA}; set to \code{NULL} to use
+the data range.}
 
-\item{legend_position}{Legend position ("none", "left", "right", "bottom", "top"; default = "right")}
+\item{legend_position}{Legend position ("none", "left", "right", "bottom",
+"top"; default = "right").}
 
-\item{show_grid}{Show horizontal grid lines? (default = TRUE)}
+\item{show_grid}{Show horizontal grid lines? (default = TRUE).}
 
-\item{x_expansion}{Multiplicative expansion for x-axis (default = c(0, 0.15))}
+\item{x_expansion}{Multiplicative expansion for x-axis (default = \code{c(0, 0.15)}).}
 
-\item{padding_right}{Additional right padding for points (default = 0.3)}
+\item{padding_right}{Additional right padding for points (default = 0.3).}
 }
 \value{
-A ggplot2 object
+A ggplot2 object.
 }
 \description{
-Creates a dot plot to visualize KEGG enrichment results, with point size representing enrichment ratio and color representing p-value.
+Creates a dot plot to visualize KEGG enrichment results. Point position and
+size both represent metabolite count; color represents adjusted p-value.
 }
 \details{
 This function creates a dot plot where:
 \itemize{
-  \item Point position (x-axis) represents -log10(p-value)
-  \item Point size represents fold enrichment
-  \item Point color indicates p-value significance
+  \item Point position (x-axis) represents metabolite count
+  \item Point size also represents metabolite count
+  \item Point color indicates adjusted p-value
   \item Pathways are ordered by adjusted p-value
 }
 }
 \examples{
 \dontrun{
-# Basic dot plot
+# Directly pass the output of enrichkegg()
 plotenrichdot(enrich_results)
 
 # Customized dot plot
@@ -75,10 +87,10 @@ plotenrichdot(
   results = enrich_results,
   top = 15,
   title = "Top Metabolic Pathways",
-  low_color = "darkred",
+  low_color = "#f1aea7",
+  high_color = "#9d9ecd",
   point_size_range = c(4, 10),
   base_size = 14
 )
 }
-
 }
