@@ -7,9 +7,9 @@
 plotenrichbar(
   results,
   top = 25,
-  title = "Overview of Enriched Metabolite Sets",
-  low_color = "#FF0000",
-  high_color = "#FFFF00",
+  title = "The Most Enriched KEGG Terms",
+  low_color = "#f1aea7",
+  high_color = "#9d9ecd",
   bar_width = 0.8,
   base_size = 12,
   wrap_width = 40,
@@ -19,58 +19,67 @@ plotenrichbar(
 )
 }
 \arguments{
-\item{results}{A data frame containing KEGG enrichment results as returned by `enrichkegg()`.
-Must contain columns: `Description`, `EnrichmentRatio`, `pvalue`, `p.adjust`.}
+\item{results}{A data frame of KEGG enrichment results as returned by
+\code{enrichkegg()}. Must contain columns: \code{Description}, \code{Count},
+\code{p.adjust}. A column named \code{GeneNumber} is accepted as a fallback
+for \code{Count}.}
 
-\item{top}{Number of top enriched pathways to display (default = 25)}
+\item{top}{Number of top enriched pathways to display (default = 25).}
 
-\item{title}{Plot title (default = "Overview of Enriched Metabolite Sets")}
+\item{title}{Plot title (default = "The Most Enriched KEGG Terms").}
 
-\item{low_color}{Color for the most significant p-values (default = "#FF0000" - red)}
+\item{low_color}{Color for the least significant p.adjust values
+(default = "#f1aea7").}
 
-\item{high_color}{Color for the least significant p-values (default = "#FFFF00" - yellow)}
+\item{high_color}{Color for the most significant p.adjust values
+(default = "#9d9ecd").}
 
-\item{bar_width}{Width of the bars (default = 0.8)}
+\item{bar_width}{Width of the bars (default = 0.8).}
 
-\item{base_size}{Base font size for the plot (default = 12)}
+\item{base_size}{Base font size for the plot (default = 12).}
 
-\item{wrap_width}{Number of characters per line for wrapping pathway descriptions (default = 40)}
+\item{wrap_width}{Characters per line for wrapping pathway descriptions
+(default = 40; set to \code{NULL} or \code{0} to disable wrapping).}
 
-\item{show_ratio}{Logical indicating whether to display enrichment ratio values on the bars (default = TRUE)}
+\item{show_ratio}{Logical, whether to display the metabolite count on each
+bar (default = TRUE).}
 
-\item{color_limits}{Range of p-values for the color scale (default = c(0, 0.15))}
+\item{color_limits}{Range of p.adjust values for the color scale
+(default = \code{c(0, 0.15)}). Values outside this range are squished to the
+boundary colors rather than turned to \code{NA}; set to \code{NULL} to use
+the data range.}
 
-\item{legend_position}{Position of the legend ("none", "left", "right", "bottom", "top", or two-element numeric vector; default = "right")}
+\item{legend_position}{Position of the legend ("none", "left", "right",
+"bottom", "top", or two-element numeric vector; default = "right").}
 }
 \value{
 A ggplot2 object representing the enrichment bar plot.
 }
 \description{
-Creates a horizontal bar plot to visualize KEGG enrichment results, with bars colored by p-value significance.
+Creates a horizontal bar plot to visualize KEGG enrichment results. Bars
+represent metabolite counts and are colored by adjusted p-value.
 }
 \details{
 This function creates a horizontal bar plot where:
 \itemize{
   \item Each bar represents a KEGG pathway
-  \item Bar length corresponds to the fold enrichment
-  \item Bar color indicates the p-value (red = significant, yellow = non-significant)
+  \item Bar length corresponds to the number of metabolites in the pathway
+  \item Bar color indicates the adjusted p-value
   \item Pathways are ordered by adjusted p-value (most significant at the top)
 }
 }
 \examples{
 \dontrun{
-# Assuming 'enrich_results' is output from keggenrich()
-
-# Basic plot
+# Directly pass the output of enrichkegg()
 plotenrichbar(enrich_results)
 
 # Customized plot
 plotenrichbar(
   results = enrich_results,
   top = 15,
-  title = "Top Enriched Pathways",
-  low_color = "darkred",
-  high_color = "lightyellow",
+  title = "Top Enriched KEGG Pathways",
+  low_color = "#f1aea7",
+  high_color = "#9d9ecd",
   bar_width = 0.7,
   base_size = 14,
   wrap_width = 30,
@@ -79,5 +88,4 @@ plotenrichbar(
   legend_position = "bottom"
 )
 }
-
 }
