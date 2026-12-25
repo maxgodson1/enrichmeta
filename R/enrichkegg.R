@@ -119,6 +119,7 @@ enrichkegg <- function(keggid,pathway_data, p.adjust.method = "BH") {
     results <- do.call(rbind, results_list[1:valid_count])
     results$p.adjust <- p.adjust(results$pvalue, method = p.adjust.method)
     results$Description <- sub(" - [^-]+(\\([^)]*\\))?$", "", results$Description)
+    
     # 按p值排序并重新编号行
     results <- results[order(results$p.adjust), ]
 
